@@ -268,6 +268,8 @@ for(let i=0;i<3;i++){thu.push({typ:"bar",datum:iso(d),zeit:"17:00",titel:"Herzli
 document.getElementById("prog-thu").textContent="Donnerstag, "+new Date(thu[0].datum).toLocaleDateString("de-CH",{day:"numeric",month:"long"})+" · 17.00 – 21.00 Uhr";
 document.querySelectorAll(".anlass[data-bis]").forEach(el=>{if(new Date(el.dataset.bis+"T23:59:59")<new Date())el.remove()});
 const fr=new Date(now);while(fr.getDay()!==5)fr.setDate(fr.getDate()+1);
+// Stopp: «bunt im kulti» nicht über den 11.12.2026 hinaus weiterzählen
+const FR_STOPP=new Date(2026,11,11);if(fr>FR_STOPP)fr.setTime(FR_STOPP.getTime());
 document.getElementById("prog-fri").textContent="Freitag, "+fr.toLocaleDateString("de-CH",{day:"numeric",month:"long"})+" · 14.00 – 17.00 Uhr";
 const HEUTE=iso(now);
 const DATEN=(typeof PROGRAMM!=="undefined"?PROGRAMM:[]);
