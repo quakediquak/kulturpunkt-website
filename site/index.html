@@ -263,8 +263,10 @@ const MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","D
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const now=new Date();now.setHours(0,0,0,0);
 // Kommende Donnerstage (offener Abend, laut bisheriger Website jede Woche)
+// Pause: an diesen Donnerstagen ist zu (Weihnachtspause, nächster Termin 7.1.2027)
+const THU_PAUSE=["2026-12-24","2026-12-31"];
 const thu=[];const d=new Date(now);while(d.getDay()!==4)d.setDate(d.getDate()+1);
-for(let i=0;i<3;i++){thu.push({typ:"bar",datum:iso(d),zeit:"17:00",titel:"Herzlich willkommen!",text:"Offener Abend an der Bar",preis:"Eintritt frei"});d.setDate(d.getDate()+7)}
+while(thu.length<3){if(THU_PAUSE.includes(iso(d))){d.setDate(d.getDate()+7);continue}thu.push({typ:"bar",datum:iso(d),zeit:"17:00",titel:"Herzlich willkommen!",text:"Offener Abend an der Bar",preis:"Eintritt frei"});d.setDate(d.getDate()+7)}
 document.getElementById("prog-thu").textContent="Donnerstag, "+new Date(thu[0].datum).toLocaleDateString("de-CH",{day:"numeric",month:"long"})+" · 17.00 – 21.00 Uhr";
 document.querySelectorAll(".anlass[data-bis]").forEach(el=>{if(new Date(el.dataset.bis+"T23:59:59")<new Date())el.remove()});
 const fr=new Date(now);while(fr.getDay()!==5)fr.setDate(fr.getDate()+1);
