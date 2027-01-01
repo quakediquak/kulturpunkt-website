@@ -147,8 +147,6 @@ footer .osm{display:block;margin-top:4px;font-size:.75rem;opacity:.7}
     <nav aria-label="Hauptnavigation">
       <a href="#programm">Programm</a>
       <a href="#mieten">Vermietung</a>
-      <a href="#verein">Verein</a>
-      <a href="#archiv">Archiv</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </div>
@@ -226,20 +224,6 @@ footer .osm{display:block;margin-top:4px;font-size:.75rem;opacity:.7}
     </div>
   </section>
 
-  <section class="band" id="verein" aria-labelledby="ver-t">
-    <div class="wrap">
-      <h2 id="ver-t" class="big">zusammen kultur fördern</h2>
-      <p class="notice" style="margin-top:24px"><strong>Dieser Bereich ist im Aufbau.</strong></p>
-    </div>
-  </section>
-
-  <section class="band" id="archiv" aria-labelledby="arc-t">
-    <div class="wrap">
-      <h2 id="arc-t" class="big">archiv</h2>
-      <p class="notice" style="margin-top:24px"><strong>Dieser Bereich ist im Aufbau.</strong></p>
-      <ul class="events" id="past" hidden></ul>
-    </div>
-  </section>
 </main>
 
 <footer id="kontakt">
@@ -291,7 +275,7 @@ function render(){
   const liste=[...thu,...KOMMEND].sort((a,b)=>a.datum<b.datum?-1:1).filter(e=>filter==="alle"||e.typ===filter);
   liste.forEach(e=>up.appendChild(li(e,false)));
   if(!liste.length){const x=document.createElement("li");x.className="ev";x.innerHTML='<div></div><p>Die nächsten Konzerte werden bald bekannt gegeben.</p>';up.appendChild(x)}
-  const pa=document.getElementById("past");pa.innerHTML="";PAST.forEach(e=>pa.appendChild(li(e,true)));
+  const pa=document.getElementById("past");if(pa){pa.innerHTML="";PAST.forEach(e=>pa.appendChild(li(e,true)))};
 }
 render();
 document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
